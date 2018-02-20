@@ -2,10 +2,10 @@
 
 ## Getting started
 
-### [[Installing|2---Installing]]
+### [[Installing|1---Installing]]
 
-### [[Hello world|3---Hello-world]]
+### [[Hello world|2---Hello-world]]
 
-### [[Basic routing|4---Basic-routing]]
+### [[Basic routing|3---Basic-routing]]
 
 
