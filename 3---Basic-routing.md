@@ -12,7 +12,7 @@ Where:
 * PARAMS is an object that define parameters for this route.
 * HANDLER is the function executed when the route is matched.
 
-> This tutorial assumes that an instance of synapps named app is created and the server is running. If you are not familiar with creating an app and starting it, see the [[Hello world|3---Hello-world]] example.
+> This tutorial assumes that an instance of synapps named app is created and the server is running. If you are not familiar with creating an app and starting it, see the [[Hello world|2---Hello-world]] example.
 
 The following example illustrate defining a simple route.
 Respond with Hello World! on the url /API/helloworld :
