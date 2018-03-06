@@ -9,7 +9,7 @@ app.route(PATH, [OPTIONS,] HANDLER);
 Where:
 * app is an instance of synapps.
 * PATH is a path on the server.
-* OPTIONS is an object that define options for this route.
+* OPTIONS is an object that define options for this route (this is an optional argument).
 * HANDLER is the function executed when the route is matched.
 
 > This tutorial assumes that an instance of synapps named app is created and the server is running. If you are not familiar with creating an app and starting it, see the [[Hello world|2---Hello-world]] example.
@@ -24,10 +24,61 @@ app.route('/', function(req) {
 ```
 ### Route paths
 
-all paths defined by route method respond suburl 
+Route paths, define the endpoints at which requests can be made. Route paths are strings.
+
+> Query strings are not part of the route path.
+
+Here are some examples of route paths.
+
+This route path will match requests to the root route, /.
+```js
+app.route('/', function(req) {
+  req.resolve('root');
+});
+```
+
+This route path will match requests to /about.
+```js
+app.route('/about', function(req) {
+  req.resolve('about');
+});
+```
+
+This route path will match requests to /about/me.
+```js
+app.route('/about/me', function(req) {
+  req.resolve('about me');
+});
+```
+### Route options
+
 
 ### Route parameters
+Route parameters are named URL segments that are used to capture the values specified at their position in the URL. The captured values are populated in the req.data object (options must specify them in input section), with the name of the route parameter specified in the path as their respective keys.
 
+```
+Route path: /users/:userId/books/:bookId
+Request URL: http://localhost:3000/users/34/books/8989
+options input: { userId: { type: 'integer' }, bookId: { type: 'integer' }
+req.data: { "userId": 34, "bookId": 8989 }
+```
+To define routes with route parameters, simply specify the route parameters in the path of the route as shown below.
+```js
+app.route('/users/:userId/books/:bookId', {
+    input: {
+      userId: {
+        type: 'integer'
+      },
+      bookId: {
+        type: 'integer'
+      }
+    }
+  }, function(req) {
+    req.resolve(req.data);
+});
+```
+
+> The name of route parameters must be made up of “word characters” ([A-Za-z0-9_]).
 ### Route handler
 
 ### Req methods
