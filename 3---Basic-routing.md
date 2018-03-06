@@ -52,8 +52,69 @@ app.route('/about/me', function(req) {
 ```
 ### Route options
 
+Route options is an Object describing all route options like:
+
+
+**policy** (mixed): Takes either a string referencing a pre-declared policy, or a function, or an array of them.
+
+```js
+app.route('/user', {
+    policy: 'private'
+  }, function(req) {
+    req.resolve('OK');
+});
+```
+
+```js
+app.route('/user', {
+    policy: function(req, cb) {
+      // check if user is registered
+      if (isRegistered(req)) {
+        return cb();
+      }
+      cb(new Error('unregistered user'));
+    }
+  }, function(req) {
+    req.resolve('OK');
+});
+```
+
+```js
+app.route('/admin', {
+    policy: [function(req, cb) {
+      // check if user is registered
+      if (isRegistered(req)) {
+        return cb();
+      }
+      cb(new Error('unregistered user'));
+    }, 'isadmin']
+  }, function(req) {
+    req.resolve('OK');
+});
+```
+
+
+**input** (object): Each property of this object is a possible value allowed in input (req.data), they MUST include at least a type.
+
+```js
+app.route('/get/book', {
+    input: {
+      bookId: {
+        type: 'integer',
+        required: true
+      }
+      lang: {
+        type: 'string'
+      }
+    }
+  }, function(req) {
+    req.resolve(req.data);
+});
+```
+ 
 
 ### Route parameters
+
 Route parameters are named URL segments that are used to capture the values specified at their position in the URL. The captured values are populated in the req.data object (options must specify them in input section), with the name of the route parameter specified in the path as their respective keys.
 
 ```
@@ -79,6 +140,23 @@ app.route('/users/:userId/books/:bookId', {
 ```
 
 > The name of route parameters must be made up of “word characters” ([A-Za-z0-9_]).
+
 ### Route handler
+route handler is single callback function that can handle a route. For example:
+```js
+app.route('/', function(req) {
+  req.resolve('hello from handler');
+});
+```
 
 ### Req methods
+
+The methods on the request object (req) in the following table can send a response to the client, and terminate the request-response cycle. If none of these methods are called from a route handler, the client request will be left hanging.
+
+Method                    | Description
+------------------------- | ------------------------------------
+resolve                   | successfully send the response.
+reject                    | send error.
+notify                    | send a notification (socket io only)
+setHeader                 | set an http header field (http only)
+debug                     | add a debug message to the log
