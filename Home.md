@@ -6,6 +6,6 @@
 
 ### [[Hello world|2---Hello-world]]
 
-### [[Basic routing|3---Basic-routing]]
+### [[Basic routing|3---routing]]
 
 
