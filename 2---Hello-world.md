@@ -5,14 +5,14 @@ Embedded below is essentially the simplest Synapps app you can create. It is a s
 var synapps = require('@synapps/core');
 var app = synapps();
 
-app.route('helloworld', [{}, function(req) {
+app.route('/', function(req) {
   req.resolve('hello world');
-}]);
+});
 
 app.listen(3000);
 ```
 
-This app starts a server and listens on port 3000 for connections. The app responds with “Hello World!” for requests to the URL (/API/helloworld). For every other path, it will respond with a 404 Not Found.
+This app starts a server and listens on port 3000 for connections. The app responds with “Hello World!” for requests to root URL (/). For every other path, it will respond with a 404 Not Found.
 
 First create a directory named myapp, change to it and run npm init. Then install express as a dependency, as per the installation guide.
 
@@ -22,4 +22,4 @@ Run the app with the following command:
 
 $ node app.js
 
-Then, load http://localhost:3000/API/helloworld in a browser to see the output.
+Then, load http://localhost:3000/ in a browser to see the output.
