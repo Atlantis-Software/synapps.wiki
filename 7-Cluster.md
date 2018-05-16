@@ -1,6 +1,6 @@
 # Overview
 
-synapps application can connect each other via a secure tls/tcp connection an then request other node.
+synapps application can connect each other via a secure tls/tcp connection and then request other node.
 
 # Exemple
 
