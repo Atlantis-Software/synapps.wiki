@@ -68,3 +68,5 @@ app.route('/', {
 
 app.listen(3000);
 ```
+
+> Note that you can pass an array of policies names / functions or directly a policy function in route policy option.
