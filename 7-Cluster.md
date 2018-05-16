@@ -44,7 +44,7 @@ app.set('tls', {
 });
 
 app.route('/', function(req) {
-  req.emit('clusterNode2', {request: 'cluster:pong'}, function(err, res) {
+  req.emit('second', '/', function(err, res) {
     if (err) {
       return req.reject(err);
     }
