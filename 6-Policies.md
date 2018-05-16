@@ -35,7 +35,7 @@ var afterMidday = function(req, next) {
 };
 ```
 
-> Notice the call above to next(). Calling this function invokes the next middleware function in the app. The next() function is not a part of the Node.js or Synapps API, but is the second argument that is passed to the policy function. The next() function could be named anything, but by convention it is always named “next”. To avoid confusion, always use this convention.
+> Notice the call above to next(). Calling this function invokes the next policy function in the app. The next() function is not a part of the Node.js or Synapps API, but is the second argument that is passed to the policy function. The next() function could be named anything, but by convention it is always named “next”. To avoid confusion, always use this convention.
 
 To load the policy function, call app.policy(), specifying the name of policy and the policy function. 
 
@@ -59,6 +59,7 @@ var afterMidday = function(req, next) {
 
 app.policy('afterMidday', afterMidday);
 
+// add policy option to route
 app.route('/', {
     policy: 'afterMidday'
   }, function(req) {
