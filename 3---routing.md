@@ -115,7 +115,7 @@ app.route('/get/book', {
 
 ### Route parameters
 
-Route parameters are named URL segments that are used to capture the values specified at their position in the URL. The captured values are populated in the req.data object (options must specify them in input section), with the name of the route parameter specified in the path as their respective keys.
+Route parameters are named URL segments that are used to capture the values specified at their position in the URL. The captured values are populated in the req.data object (options can specify them in input section to overwrite 'string' default type), with the name of the route parameter specified in the path as their respective keys.
 
 ```
 Route path: /users/:userId/books/:bookId
