@@ -3,11 +3,12 @@ Routing refers to determining how an application responds to a client request to
 Route definition takes the following structure:
 
 ```js
-app.route(PATH, [OPTIONS,] HANDLER);
+app.METHOD(PATH, [OPTIONS,] HANDLER);
 ```
 
 Where:
 * app is an instance of synapps.
+* METHOD is one of the following sample methods.
 * PATH is a path on the server.
 * OPTIONS is an object that define options for this route (this is an optional argument).
 * HANDLER is the function executed when the route is matched.
@@ -15,13 +16,46 @@ Where:
 > This tutorial assumes that an instance of synapps named app is created and the server is running. If you are not familiar with creating an app and starting it, see the [[Hello world|2---Hello-world]] example.
 
 The following example illustrate defining a simple route.
-Respond with Hello World! on root url / :
+Respond with Hello World! on root url / for any kind of request:
 
 ```js
 app.route('/', function(req) {
   req.resolve('Hello World!');
 });
 ```
+
+Respond to GET request on the root route (/), the application’s home page:
+
+```js
+app.get('/', function(req) {
+  req.resolve('Hello World!');
+});
+```
+
+Respond to a POST request
+
+```js
+app.post('/', function(req) {
+  req.resolve('Hello World!');
+});
+```
+
+Respond to a PUT request
+
+```js
+app.put('/', function(req) {
+  req.resolve('Hello World!');
+});
+```
+
+Respond to a DELETE request
+
+```js
+app.delete('/', function(req) {
+  req.resolve('Hello World!');
+});
+```
+
 ### Route paths
 
 Route paths, define the endpoints at which requests can be made. Route paths are strings.
